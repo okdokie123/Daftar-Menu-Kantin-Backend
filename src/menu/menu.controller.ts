@@ -8,9 +8,11 @@ import {
   Patch,
   Post,
   Query,
+  UseGuards,
 } from '@nestjs/common';
+import { JwtAuthGuard } from '../auth/jwt-auth.guard.js';
 import { MenuService } from './menu.service.js';
-import type { CreateMenuDto, UpdateMenuDto } from './menu.dto.js';
+import { CreateMenuDto, UpdateMenuDto } from './menu.dto';
 
 @Controller('menu')
 export class MenuController {
@@ -33,16 +35,19 @@ export class MenuController {
 
 
   @Post()
+  @UseGuards(JwtAuthGuard)
   create(@Body() body: CreateMenuDto) {
     return this.menuService.create(body);
   }
 
   @Patch(':id')
+  @UseGuards(JwtAuthGuard)
   update(@Param('id', ParseIntPipe) id: number, @Body() body: UpdateMenuDto) {
     return this.menuService.update(id, body);
   }
 
   @Delete(':id')
+  @UseGuards(JwtAuthGuard)
   remove(@Param('id', ParseIntPipe) id: number) {
     return this.menuService.remove(id);
   }

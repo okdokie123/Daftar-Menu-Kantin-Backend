@@ -4,7 +4,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service.js';
-import type { CreateMenuDto, UpdateMenuDto } from './menu.dto.js';
+import type { CreateMenuDto, UpdateMenuDto } from './menu.dto';
 
 @Injectable()
 export class MenuService {
