@@ -39,3 +39,9 @@ Salin `.env.example` menjadi `.env` untuk pengembangan lokal, atau atur variabel
 npm ci
 npx prisma migrate dev
 npm run start:dev
+```
+
+## Konfigurasi Deploy (Render Web Service)
+
+- **Build Command:** `npm ci && npm run build`
+- **Start Command:** `npx prisma migrate deploy && npm run start:prod`
